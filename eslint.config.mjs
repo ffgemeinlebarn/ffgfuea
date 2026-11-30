@@ -21,6 +21,8 @@ const stil = {
         '@stylistic/quotes': ['error', 'single', { avoidEscape: true, allowTemplateLiterals: 'avoidEscape' }],
         '@stylistic/comma-dangle': ['error', 'never'],
         '@stylistic/arrow-parens': ['error', 'as-needed'],
+        // In @stylistic 6 veraltet (Ersatz list-style), funktionieren aber weiter. list-style prüft
+        // zusätzlich Zeilenumbrüche in Listen und würde ~110 Stellen umformatieren; eigene Umstellung.
         '@stylistic/object-curly-spacing': ['error', 'always'],
         '@stylistic/array-bracket-spacing': ['error', 'never'],
         '@stylistic/comma-spacing': 'error',
@@ -102,6 +104,9 @@ export default defineConfig(
             // Kurze Callbacks wie () => this.dialog.close() oder setTimeout(() => …) sind gewollt;
             // geprüft wird weiterhin alles außerhalb von Arrow-Kurzformen.
             '@typescript-eslint/no-confusing-void-expression': ['error', { ignoreArrowShorthand: true }],
+            // Angular-Optionen wie MatDialogConfig, MatSnackBarConfig oder SwRegistrationOptions sind Klassen,
+            // werden laut Angular-Doku aber als Objektliteral übergeben. Die Regel meldet genau dieses Muster.
+            '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
             '@angular-eslint/component-selector': ['error', { type: 'element', prefix: 'ffg', style: 'kebab-case' }],
             '@angular-eslint/directive-selector': ['error', { type: 'attribute', prefix: 'ffg', style: 'camelCase' }]
         }
